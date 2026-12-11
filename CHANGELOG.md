@@ -4,6 +4,19 @@ All notable changes to **wicked-vault** are documented here. Format:
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/); versions match
 [npm](https://www.npmjs.com/package/wicked-vault?activeTab=versions).
 
+## [Unreleased]
+
+Version class: breaking API change (0.x minor). The release version is not assigned yet.
+
+### Fixed
+- Allow evidence operations when Crew selects its team authentication profile.
+  Evidence stays in the git-native `.wicked-vault/` store selected by the repository
+  root or `--cwd`; no Postgres storage driver is added.
+
+### Removed
+- Remove the runtime-profile resolver and guard exports. Crew owns authentication;
+  consumers should call the evidence APIs directly.
+
 ## [0.8.0] — 2026-10-10
 
 ### Fixed
