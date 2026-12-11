@@ -6,7 +6,9 @@ All notable changes to **wicked-vault** are documented here. Format:
 
 ## [Unreleased]
 
-Version class: breaking API change (0.x minor). The release version is not assigned yet.
+## [0.9.0] — 2026-12-13
+
+Breaking API change (0.x minor).
 
 ### Fixed
 - Allow evidence operations when Crew selects its team authentication profile.
@@ -14,8 +16,10 @@ Version class: breaking API change (0.x minor). The release version is not assig
   root or `--cwd`; no Postgres storage driver is added.
 
 ### Removed
-- Remove the runtime-profile resolver and guard exports. Crew owns authentication;
-  consumers should call the evidence APIs directly.
+- Remove `resolveRuntimeProfile`, `assertRuntimeSupported`, and the `RuntimeProfile` /
+  `RuntimeProfileName` type exports. Crew owns authentication;
+  consumers should call the evidence APIs directly. The exported
+  `wicked-vault/src/vault/runtime.mjs` subpath is also removed.
 
 ## [0.8.0] — 2026-10-10
 
