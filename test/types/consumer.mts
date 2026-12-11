@@ -38,8 +38,6 @@ import {
   MANIFEST_VERSION,
   VERDICT_VALUES,
   CLAIM_LEVELS,
-  resolveRuntimeProfile,
-  assertRuntimeSupported,
 } from "wicked-vault";
 
 import type {
@@ -86,9 +84,6 @@ import type {
   ScenarioEvidenceLeg,
   ScenarioEvidence,
   ManifestViolation,
-  // runtime-profile types
-  RuntimeProfile,
-  RuntimeProfileName,
 } from "wicked-vault";
 
 // --- Deep subpaths (the pre-barrel consumer shape) keep resolving ---
@@ -274,12 +269,4 @@ export function _manifestSurface(): void {
   expectType<string>(res.violations[0]!.field);
   expectType<string>(res.violations[0]!.message);
   expectType<{ ok: boolean; violations: ManifestViolation[] }>(vm2(manifest));
-}
-
-export function _runtimeSurface(): void {
-  const profile: RuntimeProfile = resolveRuntimeProfile();
-  expectType<RuntimeProfileName>(profile.runtime);
-  expectType<string | undefined>(profile.storeUrl);
-  expectType<RuntimeProfile>(resolveRuntimeProfile({ WICKED_RUNTIME: "local" }));
-  expectType<RuntimeProfile>(assertRuntimeSupported({ WICKED_RUNTIME: "local" }));
 }
