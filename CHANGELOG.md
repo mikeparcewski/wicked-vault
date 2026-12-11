@@ -6,7 +6,7 @@ All notable changes to **wicked-vault** are documented here. Format:
 
 ## [Unreleased]
 
-## [0.9.0] — 2026-12-13
+## [0.9.0] — 2026-12-11
 
 Breaking API change (0.x minor).
 
