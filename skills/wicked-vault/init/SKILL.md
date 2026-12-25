@@ -1,9 +1,9 @@
 ---
-name: wicked-vault:init
+name: wicked-vault-init
 description: Initialize a wicked-vault in a repository so claims can be backed by re-derivable evidence. OPTIONAL ceremony — record/declare-contract/supersede create the vault automatically; use init only to scaffold explicitly. A read command reporting code VAULT_NOT_FOUND means no evidence exists yet, which record (not init) fixes.
 ---
 
-# wicked-vault:init
+# wicked-vault-init
 
 Set up the local-first **evidence primitive** in the current repository. The
 vault records claim-backing artifacts, hashes them so naive/accidental mutation
@@ -70,8 +70,8 @@ forfeited the only durable tamper-evidence the vault offers.
 
 ## Next steps
 
-- `wicked-vault:record-evidence` — capture an artifact and attach a verifier.
-- `wicked-vault:cross-check-evidence` — declare a contract and get a mechanical verdict.
+- `wicked-vault-record-evidence` — capture an artifact and attach a verifier.
+- `wicked-vault-cross-check-evidence` — declare a contract and get a mechanical verdict.
 
 ## Output
 

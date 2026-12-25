@@ -6,6 +6,11 @@ All notable changes to **wicked-vault** are documented here. Format:
 
 ## [Unreleased]
 
+### Changed
+- **The six skills are named `wicked-vault-<x>`, not `wicked-vault:<x>`** (#34), so each name matches
+  its installed directory and the agentskills name rule. Ask your agent for `wicked-vault-init` and
+  so on; run `npx wicked-vault-install` to refresh installed copies.
+
 ## [0.9.0] — 2026-12-11
 
 Breaking API change (0.x minor).
