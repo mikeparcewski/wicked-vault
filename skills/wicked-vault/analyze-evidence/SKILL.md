@@ -1,9 +1,9 @@
 ---
-name: wicked-vault:analyze-evidence
-description: Have an INDEPENDENT party analyze whether recorded evidence actually meets its frozen acceptance criteria, and record the judgment as a hash-bound, append-only attestation (mutation-detecting; durable tamper-evidence is the committed git history). Use when judging free-form criteria a deterministic check can't express ("does this adequately address the failure modes"), or producing a third-party sign-off that defeats self-graded "done". Runs a model (non-reproducible, costs a call). For the cheap deterministic integrity check, use wicked-vault:verify-evidence instead.
+name: wicked-vault-analyze-evidence
+description: Have an INDEPENDENT party analyze whether recorded evidence actually meets its frozen acceptance criteria, and record the judgment as a hash-bound, append-only attestation (mutation-detecting; durable tamper-evidence is the committed git history). Use when judging free-form criteria a deterministic check can't express ("does this adequately address the failure modes"), or producing a third-party sign-off that defeats self-graded "done". Runs a model (non-reproducible, costs a call). For the cheap deterministic integrity check, use wicked-vault-verify-evidence instead.
 ---
 
-# wicked-vault:analyze-evidence
+# wicked-vault-analyze-evidence
 
 This is the vault's **independent referee** — the judgment tier (G10). The agent
 that produced the work cannot grade its own "done"; this flow has a *different*
@@ -19,7 +19,7 @@ see the README "Tamper detection" section).
   re-derivation.
 - is **not** the default CI gate. For a cheap, deterministic, reproducible check
   that an artifact is intact and its pure verifier still passes, use
-  **`wicked-vault:verify-evidence`** (the integrity tier) — no model, CI-safe.
+  **`wicked-vault-verify-evidence`** (the integrity tier) — no model, CI-safe.
 
 Use `analyze-evidence` when the question is *"does this evidence actually
 satisfy the acceptance criteria?"* and the criteria need judgment.
@@ -95,10 +95,10 @@ prior analysis is expected and valuable — both are retained.
 
 ## How it relates to the other skills
 
-- `wicked-vault:verify-evidence` — the cheap, deterministic integrity check.
+- `wicked-vault-verify-evidence` — the cheap, deterministic integrity check.
   Run it first (or it runs inside `inspect`); analysis is pointless on a
   tampered artifact.
-- `wicked-vault:cross-check-evidence` — a contract claim with
+- `wicked-vault-cross-check-evidence` — a contract claim with
   `require_attestation: true` consumes the attestation this skill records, via
   `cross-check --with-attestations`. Run `analyze-evidence` first, then gate.
 

@@ -98,7 +98,7 @@ ENV      WICKED_VAULT_NO_BUS=1   Disable optional wicked-bus event emission
          WICKED_VAULT_ACTOR=ID   Assert the worker identity for record/supersede
                                  (used by the G10/D4 independence check)
 
-Skills (AI CLIs):  wicked-vault:{init,record-evidence,verify-evidence,analyze-evidence,cross-check-evidence,update}
+Skills (AI CLIs):  wicked-vault-{init,record-evidence,verify-evidence,analyze-evidence,cross-check-evidence,update}
 Install skills:    npx wicked-vault-install          (run with --help for options)
 Docs:              https://github.com/mikeparcewski/wicked-vault
 `;

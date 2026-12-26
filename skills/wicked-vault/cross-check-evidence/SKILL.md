@@ -1,9 +1,9 @@
 ---
-name: wicked-vault:cross-check-evidence
+name: wicked-vault-cross-check-evidence
 description: Declare a consumer-authored contract and get a mechanical PASS/REJECT verdict for a scope+phase by re-deriving every required artifact. Use when answering "is this claim actually backed by evidence that still holds?" — gate logic, release readiness, or merge checks. Fail-closed when no contract is declared.
 ---
 
-# wicked-vault:cross-check-evidence
+# wicked-vault-cross-check-evidence
 
 Evaluate a whole **contract** — the set of evidence a scope+phase requires — and
 return a single mechanical verdict. Cross-check re-derives every required
@@ -21,13 +21,13 @@ should require (G9). The vault has no gate logic of its own to leak.
 - Any time a stored "ready to merge" / "tests pass" must be re-proven, not
   asserted.
 
-For a single artifact, use `wicked-vault:verify-evidence` instead.
+For a single artifact, use `wicked-vault-verify-evidence` instead.
 
 ## Step 1 — Declare the contract
 
 Write a JSON spec listing the required evidence, then declare it for a
 scope+phase. A claim with a `verifier` pin also constrains how its evidence may
-be recorded (G8 — see `wicked-vault:record-evidence`).
+be recorded (G8 — see `wicked-vault-record-evidence`).
 
 ```jsonc
 // contract.json
@@ -75,10 +75,10 @@ assert all three of:
 3. **Enumerated blast radius** — every reader and writer of the surface listed
    **explicitly, not assumed**, and how each is protected during the change.
 
-This is the same triad documented in `wicked-vault:record-evidence` (with a
+This is the same triad documented in `wicked-vault-record-evidence` (with a
 worked example), lifted in shape from a migration factory's gated-change specs
 (`db-endpoint-update` / `cutover`). It directly counters the **T1 — lax-bar
-self-grade** risk in `wicked-vault:analyze-evidence` by raising the floor on what
+self-grade** risk in `wicked-vault-analyze-evidence` by raising the floor on what
 the bar must say. It is **authoring guidance only**: the vault still adds no
 gate, policy, or risk-class behaviour — `cross-check` remains a pure mechanical
 function of `(consumer-authored contract, recorded artifacts)` (G9). A
@@ -88,7 +88,7 @@ the failure modes?" answerable rather than a rubber stamp.
 
 ## Step 2 — Record the evidence
 
-Record one artifact per required claim (`wicked-vault:record-evidence`). Each `claim_id`
+Record one artifact per required claim (`wicked-vault-record-evidence`). Each `claim_id`
 must match the contract, and `--criteria` must match the contract's pin. The
 **latest active** artifact for a claim wins.
 
@@ -138,13 +138,13 @@ npx wicked-vault cross-check --scope checkout --phase release --with-attestation
 ```
 
 `--with-attestations` consults the latest independent opinion per claim (the
-attestations recorded by `wicked-vault:analyze-evidence`). For a claim with
+attestations recorded by `wicked-vault-analyze-evidence`). For a claim with
 `require_attestation: true`, it `PASS`es only when integrity passes **and** a
 non-stale, independent `pass` opinion exists; otherwise `UNATTESTED` / `REJECT`.
 For other claims the opinion is advisory (surfaced, doesn't change the result).
 
 This mode is **not deterministic and not for the default gate** — opinions come
-from a model and are point-in-time. Run `wicked-vault:analyze-evidence` first to
+from a model and are point-in-time. Run `wicked-vault-analyze-evidence` first to
 produce the attestations, then use this mode for a release sign-off that
 requires a third-party judgment. Keep `--integrity-only` on the fast CI path.
 

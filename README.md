@@ -64,7 +64,7 @@ is honored, alt-config layouts are probed, and skills land as
 under each CLI's `skills/`. If wicked-bus is installed, the installer also
 registers the vault as a bus provider (see below).
 
-**Updating:** say `wicked-vault:update` to your agent, or run
+**Updating:** say `wicked-vault-update` to your agent, or run
 `npm install -g wicked-vault@latest && wicked-vault-install` — it compares
 your version against npm and refreshes the skills across every CLI. Both
 binaries support `--help`.
@@ -90,7 +90,7 @@ wicked-vault list --scope S
 ```
 
 Output is JSON; exit code is the gate signal (0 = PASS). The model judge runs in
-the `wicked-vault:analyze-evidence` skill (`inspect → eval → attest`) — the CLI
+the `wicked-vault-analyze-evidence` skill (`inspect → eval → attest`) — the CLI
 itself never calls a model.
 
 ### Root resolution (and the shared-parent footgun)
@@ -128,9 +128,9 @@ How to stay isolated:
 
 ## Two skills, two tiers (so the caller knows what they're invoking)
 
-- **`wicked-vault:verify-evidence`** — integrity tier. Deterministic, model-free,
+- **`wicked-vault-verify-evidence`** — integrity tier. Deterministic, model-free,
   reproducible, CI-safe: is the artifact intact and does its pure verifier pass?
-- **`wicked-vault:analyze-evidence`** — judgment tier. Runs an *independent*
+- **`wicked-vault-analyze-evidence`** — judgment tier. Runs an *independent*
   model to judge evidence against criteria; non-reproducible; records an
   attestation. The name tells you you're spending a model call and getting an
   opinion, not a re-derivation.
@@ -138,7 +138,7 @@ How to stay isolated:
 ## Independent evaluation (the judgment tier — G10)
 
 For criteria a deterministic verifier can't express ("the change adequately
-addresses the documented failure modes"), the `wicked-vault:analyze-evidence`
+addresses the documented failure modes"), the `wicked-vault-analyze-evidence`
 skill orchestrates an **independent** judge:
 
 1. `inspect` returns the frozen criteria + evidence.
@@ -280,5 +280,5 @@ Status: v0.3.1 — deterministic core proven on real repos; criteria-binding +
 independent judgment tier (ADR-0002, council 5–0) implemented and proven;
 wicked-bus integration **proven end-to-end against a real bus** (emit → store →
 poll), optional and fire-and-forget; `--help` on both binaries + a
-`wicked-vault:update` skill. Not yet implemented:
+`wicked-vault-update` skill. Not yet implemented:
 `pr_check_status`/`http_status_eq` and the sqlite query cache.

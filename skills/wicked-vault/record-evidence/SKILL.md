@@ -1,9 +1,9 @@
 ---
-name: wicked-vault:record-evidence
+name: wicked-vault-record-evidence
 description: Record a claim-backing artifact in the vault and attach a deterministic verifier. Use when capturing evidence that "tests pass", "build clean", a commit exists, or a file's contents back a claim — and when replacing stale evidence via supersede. Covers --run vs --artifact, verifier syntax, and contract pinning.
 ---
 
-# wicked-vault:record-evidence
+# wicked-vault-record-evidence
 
 Capture an artifact, hash it (so naive/accidental mutation is detected on
 re-derivation), and attach a verifier that can **re-derive** its verdict later.
@@ -69,19 +69,19 @@ weaker criteria (anti-downgrade).
 The **trusted path** is contract-pinned criteria: when `declare-contract` pins
 `criteria` for the claim, a matching `--criteria` is stamped
 `criteria_authored_by: contract`. Worker-supplied criteria are stamped
-`record` (a weaker provenance class — see `wicked-vault:analyze-evidence`'s
+`record` (a weaker provenance class — see `wicked-vault-analyze-evidence`'s
 threat model). A `--criteria` that contradicts a contract pin is a G8 downgrade
 and is rejected.
 
 The independent judgment of *whether the evidence meets these criteria* is the
-job of `wicked-vault:analyze-evidence` (the judgment tier), not `record`.
+job of `wicked-vault-analyze-evidence` (the judgment tier), not `record`.
 
 ## What good criteria look like (especially for a high-blast-radius claim)
 
 The vault *freezes and binds* whatever criteria you supply, but it cannot make
 weak criteria strong — a worker who writes a lax bar gets a guaranteed pass
 (the judgment-tier **T1 — lax-bar self-grade** risk in
-`wicked-vault:analyze-evidence`). The single best defence is a **contract-pinned**
+`wicked-vault-analyze-evidence`). The single best defence is a **contract-pinned**
 criterion (`criteria_authored_by: contract`, authored separately from the
 worker). Beyond that, raise the floor on *what the criterion asserts*.
 
@@ -112,7 +112,7 @@ verification / rollback / blast-radius triad of its `db-endpoint-update` and
 **authoring guidance only** — the vault adds no gate, policy, or risk-class
 behaviour from it; it stays a deliberately narrow evidence primitive. Use it to
 write a stronger `--criteria` (or, better, a stronger contract pin in
-`wicked-vault:cross-check-evidence`).
+`wicked-vault-cross-check-evidence`).
 
 > Worked example — a strong criterion for a risky DB claim (`@file` keeps it
 > readable and reviewable in the diff):
@@ -177,7 +177,7 @@ the old entry is flipped, so there is always an active artifact for the claim.
 
 ## Contract pinning (G8)
 
-If a contract pins this claim (see `wicked-vault:cross-check-evidence`), `record` rejects
+If a contract pins this claim (see `wicked-vault-cross-check-evidence`), `record` rejects
 a downgrade — a `kind`, `source`, or `verifier` that differs from the pin throws
 a `G8 pin violation`. This stops a weaker verifier from being swapped in to make
 a claim pass.

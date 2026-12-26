@@ -1,9 +1,9 @@
 ---
-name: wicked-vault:verify-evidence
-description: Deterministically re-derive a single recorded artifact's integrity — recompute the payload/criteria/envelope hashes and re-run its pure verifier. Model-free, reproducible, CI-gate-safe. Use to confirm a piece of evidence is still intact and its deterministic check passes, or to detect tamper. Never trusts the cached status. For an INDEPENDENT judgment of whether the evidence MEETS its criteria, use wicked-vault:analyze-evidence.
+name: wicked-vault-verify-evidence
+description: Deterministically re-derive a single recorded artifact's integrity — recompute the payload/criteria/envelope hashes and re-run its pure verifier. Model-free, reproducible, CI-gate-safe. Use to confirm a piece of evidence is still intact and its deterministic check passes, or to detect tamper. Never trusts the cached status. For an INDEPENDENT judgment of whether the evidence MEETS its criteria, use wicked-vault-analyze-evidence.
 ---
 
-# wicked-vault:verify-evidence
+# wicked-vault-verify-evidence
 
 The **integrity tier** (G1–G9). Re-derive the verdict for **one** recorded
 artifact by id: recompute the payload, criteria, and envelope hashes from the
@@ -13,7 +13,7 @@ at record time (G3). Deterministic, offline, no model — safe on a CI gate.
 **This is not the judgment tier.** It answers *"is this artifact intact and does
 its deterministic check still pass?"* — not *"does this evidence actually meet
 its acceptance criteria?"* For the latter (an independent model analysis of
-evidence-vs-criteria), use **`wicked-vault:analyze-evidence`**.
+evidence-vs-criteria), use **`wicked-vault-analyze-evidence`**.
 
 ## When to use
 
@@ -22,7 +22,7 @@ evidence-vs-criteria), use **`wicked-vault:analyze-evidence`**.
   recording.
 - The integrity precheck before an independent analysis or a gate.
 
-To check a whole contract at once, use `wicked-vault:cross-check-evidence`.
+To check a whole contract at once, use `wicked-vault-cross-check-evidence`.
 
 ## Verify
 
